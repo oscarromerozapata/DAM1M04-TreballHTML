@@ -1,16 +1,258 @@
+/* -----Animación con scroll-----*/
+.progreso{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #FFD700;
+    transform: scaleX(0);
+    transform-origin: left;
+    z-index: 1000;
+}
+
+@keyframes crece{
+    to { transform: scaleX(1); }
+}
+
+@supports (animation-timeline: view()){
+    .progreso{
+        animation: crece linear;
+        animation-timeline: scroll(block);
+    }
+}
+
+/* -----Hero----- */
 .imagenhero{
-    width:100%;
+    width: 100%;
     opacity: 0.5;
 }
+
 .hero{
-    min-height:10000px;
-    background-image: url("../img/blake hero.jpg");
+    min-height: 90dvh;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0.5)),
+        url("../img/blake_hero.jpg");
     background-repeat: no-repeat;
     background-attachment: fixed;
-    background-size: cover;  
+    background-size: cover;
     background-position: center;
+    padding-top: 20dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
-.espacio{
-    background-color: black;
-    min-height: 1000px;
+.hero_items{
+    display: flex;
+    flex-direction: column;
+    max-width: 1200px;
 }
+.hero_caja{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 400px;
+
+}
+
+.hero_titulo{
+    background: linear-gradient(#121223, black);
+    color: white;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    font-size: 55px;
+}
+
+
+/* -----menu desplegable----- */
+.hero_desplegable{
+    position: relative;
+    width: fit-content;
+}
+
+.hero_escuchar{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    padding: 10px;
+    font-size: 20px;
+    text-transform: uppercase;
+    cursor: pointer;
+    background: linear-gradient(#121223, black);
+    border: 1px solid #FFD700;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.hero_escuchar object{
+    width: 24px;
+    height: 24px;
+}
+
+.hero_escuchar::after{
+    content: "▾";
+    transition: transform 0.3s;
+}
+
+.hero_desplegable:hover .hero_escuchar::after{
+    transform: rotate(180deg);
+}
+
+.hero_escuchar_menu{
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    background: rgb(12, 12, 23);
+    border: 1px solid #f2c200;
+    border-radius: 10px;
+    transform-origin: top ;
+}
+
+.hero_desplegable:hover .hero_escuchar_menu{
+    display: flex;
+    animation: abrirMenu 0.3s ease-out;
+}
+
+@keyframes abrirMenu{
+    from {
+        opacity: 0;
+        transform: translateY(-20px) ;
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.plataforma{
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    padding: 4px 8px;
+}
+
+.plataforma:hover{
+    background-color: rgb(44, 44, 44);
+    border-radius: 10px;
+}
+
+.hero_desplegable:hover .plataforma{
+    animation: entraPlataforma 0.3s ease-out both;
+}
+
+@keyframes entraPlataforma{
+    from { opacity: 0; transform: translateX(-12px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* -----album----- */
+.album{
+    background: linear-gradient(#121223, black);
+    color: white;
+    padding: 96px 32px;
+    display: flex;
+    justify-content: center;
+}
+
+.albumcard{
+    border: 1px solid #FFD700;
+    display: flex;
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 1200px;
+}
+
+.albumportada{
+    max-width: 300px;
+    width: 100%;
+    border-radius: 15px;
+    margin-right: 15px;
+}
+
+.diario_spotify{
+    background-color: green;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+@media (max-width: 715px){
+    .albumcard{
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* -----Tour----- */
+.tour{
+    padding: 140px 32px;
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+.tour {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+.tour h1{
+    text-align: center;
+    font-size: 100px;
+}
+
+
+.subhead {
+    display: flex;
+    font-weight: 700;
+}
+.fechas {
+      list-style: none;
+      border-top: 1px solid #ddd;
+    }
+
+    .fecha {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 10px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .fecha-info { font-size: 1rem; line-height: 1.45; }
+    .fecha-info .dia,
+    .fecha-info .lugar { font-weight: 700; display: block; }
+
+    .botones {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 150px;
+      height: 46px;
+      border: 1px solid #000;
+    }
+    .btn-entradas { 
+        background: #000; 
+        color: #fff; 
+    }
+    .btn-rsvp { 
+        background: #fff; 
+        color: #000; 
+    }
+
+    @media (max-width: 600px) {
+      h1 {margin-bottom: 36px; }
+      .fecha { flex-direction: column; align-items: flex-start; }
+      .botones { width: 100%; }
+      .btn { width: 100%; }
+    }

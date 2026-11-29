@@ -1,0 +1,105 @@
+body{
+    
+}
+.card{
+    background-color: black;
+    color: white;
+    display: flex;
+    justify-content: center;
+}
+.origenes{
+    text-align: center;
+    font-size: 100px;
+}
+.historia{
+    text-align: center;
+    font-size: 1.25em;
+}
+.caja{
+    box-sizing: border-box;
+    width: 100%;
+    padding: 96px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 1200px;
+}
+.contedor{
+    padding: 20px;
+    margin: 20px 0;
+    border: 1px solid white;
+    border-radius: 10px;
+    
+}
+.Trayectoria{
+    
+    display: flex;
+    flex-direction: column;
+}
+.contedor:hover{
+    opacity: 0.8;
+}
+.carrusel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+  .carrusel input {
+    position: absolute;
+    opacity: 0;
+}
+  .imagenes {
+    position: relative;
+    width: 500px;
+    height: 500px;
+    border-radius: 5px; }
+  .imagen {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    transition: opacity .8s ease;
+}
+  .imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+  .imagen figcaption { 
+    position: absolute; 
+    left: 0; 
+    right: 0; 
+    bottom: 0; 
+    background: rgb(59, 36, 36); 
+    padding: 3px;
+    font-size: 1rem;
+    color:white 
+}
+  
+  .punts { display: flex; 
+    justify-content: center; 
+    gap: 6px; 
+    margin-top: 9px; 
+}
+  .punts label { 
+    width: 14px; 
+    height: 14px; 
+    border-radius: 50%; 
+    background: #302a24; 
+    transition: background .4s, transform .4s; 
+}
+  .punts label:hover { 
+    transform: scale(1.25); 
+}
+#c1:checked ~ .imagenes .d1,
+#c2:checked ~ .imagenes .d2,
+#c3:checked ~ .imagenes .d3,
+#c4:checked ~ .imagenes .d4 {
+    opacity: 1;
+}
+#c1:checked ~ .punts [for="c1"],
+#c2:checked ~ .punts [for="c2"],
+#c3:checked ~ .punts [for="c3"],
+#c4:checked ~ .punts [for="c4"] { background: green; }
+ 
