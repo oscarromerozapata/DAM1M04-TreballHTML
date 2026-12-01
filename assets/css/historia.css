@@ -1,6 +1,3 @@
-body{
-    
-}
 .card{
     background-color: black;
     color: white;
@@ -28,7 +25,6 @@ body{
     padding: 20px;
     margin: 20px 0;
     border: 1px solid white;
-    border-radius: 10px;
     
 }
 .Trayectoria{
@@ -48,11 +44,11 @@ body{
     position: absolute;
     opacity: 0;
 }
-  .imagenes {
+.imagenes {
     position: relative;
     width: 500px;
     height: 500px;
-    border-radius: 5px; }
+}
   .imagen {
     position: absolute;
     inset: 0;

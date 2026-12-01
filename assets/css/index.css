@@ -1,5 +1,5 @@
 /* -----Animación con scroll-----*/
-.progreso{
+.progreso {
     position: fixed;
     top: 0;
     left: 0;
@@ -11,27 +11,29 @@
     z-index: 1000;
 }
 
-@keyframes crece{
-    to { transform: scaleX(1); }
+@keyframes crece {
+    to {
+        transform: scaleX(1);
+    }
 }
 
-@supports (animation-timeline: view()){
-    .progreso{
+@supports (animation-timeline: view()) {
+    .progreso {
         animation: crece linear;
         animation-timeline: scroll(block);
     }
 }
 
 /* -----Hero----- */
-.imagenhero{
+.imagenhero {
     width: 100%;
     opacity: 0.5;
 }
 
-.hero{
+.hero {
     min-height: 90dvh;
     background-image:
-        linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0.5)),
+        linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
         url("../img/blake_hero.jpg");
     background-repeat: no-repeat;
     background-attachment: fixed;
@@ -42,12 +44,14 @@
     flex-direction: column;
     align-items: center;
 }
-.hero_items{
+
+.hero_items {
     display: flex;
     flex-direction: column;
     max-width: 1200px;
 }
-.hero_caja{
+
+.hero_caja {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -56,23 +60,23 @@
 
 }
 
-.hero_titulo{
+.hero_titulo {
     background: linear-gradient(#121223, black);
     color: white;
-    border-radius: 10px;
     padding: 10px;
     text-align: center;
     font-size: 55px;
+    margin-bottom: 1em;
 }
 
 
 /* -----menu desplegable----- */
-.hero_desplegable{
+.hero_desplegable {
     position: relative;
     width: fit-content;
 }
 
-.hero_escuchar{
+.hero_escuchar {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -83,74 +87,82 @@
     text-transform: uppercase;
     cursor: pointer;
     background: linear-gradient(#121223, black);
-    border: 1px solid #FFD700;
-    border-radius: 10px;
+    border: 1px solid gold;
     margin-bottom: 10px;
 }
 
-.hero_escuchar object{
+.hero_escuchar object {
     width: 24px;
     height: 24px;
 }
 
-.hero_escuchar::after{
+.hero_escuchar::after {
     content: "▾";
+    transform: rotate(90deg);
     transition: transform 0.3s;
 }
 
-.hero_desplegable:hover .hero_escuchar::after{
-    transform: rotate(180deg);
+.hero_desplegable:hover .hero_escuchar::after {
+    transform: rotate(0deg);
 }
 
-.hero_escuchar_menu{
+.hero_escuchar_menu {
     display: none;
     flex-direction: column;
     align-items: center;
     background: rgb(12, 12, 23);
-    border: 1px solid #f2c200;
-    border-radius: 10px;
-    transform-origin: top ;
+    border: 1px solid gold;
+    transform-origin: top;
 }
 
-.hero_desplegable:hover .hero_escuchar_menu{
+.hero_desplegable:hover .hero_escuchar_menu {
     display: flex;
     animation: abrirMenu 0.3s ease-out;
 }
 
-@keyframes abrirMenu{
+@keyframes abrirMenu {
     from {
         opacity: 0;
-        transform: translateY(-20px) ;
+        transform: translateY(-20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-.plataforma{
+.plataforma {
     color: white;
     text-decoration: none;
     font-size: 20px;
-    padding: 4px 8px;
+    text-align: center;
+    padding: 0.25em 0;
+    width: 100%;
 }
 
-.plataforma:hover{
-    background-color: rgb(44, 44, 44);
-    border-radius: 10px;
+.plataforma:hover {
+    background-color: rgb(36, 37, 45);
 }
 
-.hero_desplegable:hover .plataforma{
+.hero_desplegable:hover .plataforma {
     animation: entraPlataforma 0.3s ease-out both;
 }
 
-@keyframes entraPlataforma{
-    from { opacity: 0; transform: translateX(-12px); }
-    to   { opacity: 1; transform: translateX(0); }
+@keyframes entraPlataforma {
+    from {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 /* -----album----- */
-.album{
+.album {
     background: linear-gradient(#121223, black);
     color: white;
     padding: 96px 32px;
@@ -158,52 +170,39 @@
     justify-content: center;
 }
 
-.albumcard{
-    border: 1px solid #FFD700;
+.albumcard {
+    border: 1px solid gold;
     display: flex;
     padding: 20px;
-    border-radius: 15px;
     max-width: 1200px;
 }
 
-.albumportada{
+.albumportada {
     max-width: 300px;
     width: 100%;
-    border-radius: 15px;
     margin-right: 15px;
 }
-
-.diario_spotify{
+.album_descripcion {
+    padding-bottom: 1em;
+}
+.diario_spotify {
     background-color: green;
     color: white;
     padding: 10px 20px;
-    border-radius: 10px;
 }
 
-@media (max-width: 715px){
-    .albumcard{
+@media (max-width: 715px) {
+    .albumcard {
         flex-direction: column;
         align-items: center;
     }
 }
 
 /* -----Tour----- */
-.tour{
-    padding: 140px 32px;
+.tour {
+    padding: 4em 0;
     display: flex;
     flex-direction: column;
-}
-
-
-
-.tour {
-      max-width: 880px;
-      margin: 0 auto;
-    }
-
-.tour h1{
-    text-align: center;
-    font-size: 100px;
 }
 
 
@@ -211,48 +210,70 @@
     display: flex;
     font-weight: 700;
 }
+
 .fechas {
-      list-style: none;
-      border-top: 1px solid #ddd;
+    list-style: none;
+    border-top: 1px solid #ddd;
+    padding: 0;
+}
+
+.fecha {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1em 0.6em;
+    border-bottom: 1px solid #ddd;
+    width: 100%;
+}
+
+.fecha-info {
+    font-size: 1rem;
+    line-height: 1.45;
+}
+
+.fecha-info .dia,
+.fecha-info .lugar {
+    font-weight: 700;
+    display: block;
+}
+
+.botones {
+    display: flex;
+    flex-direction: column;
+    width: 35%;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 2.5em;
+    border: 1px solid #000;
+}
+
+.btn-entradas {
+    background: #000;
+    color: #fff;
+}
+
+.btn-rsvp {
+    background: #fff;
+    color: #000;
+}
+
+@media (max-width: 600px) {
+    h1 {
+        margin-bottom: 36px;
     }
 
     .fecha {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 10px;
-      border-bottom: 1px solid #ddd;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5em;
     }
-
-    .fecha-info { font-size: 1rem; line-height: 1.45; }
-    .fecha-info .dia,
-    .fecha-info .lugar { font-weight: 700; display: block; }
 
     .botones {
-      display: flex;
-      flex-direction: column;
+        width: 100%;
     }
-
-    .btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 150px;
-      height: 46px;
-      border: 1px solid #000;
-    }
-    .btn-entradas { 
-        background: #000; 
-        color: #fff; 
-    }
-    .btn-rsvp { 
-        background: #fff; 
-        color: #000; 
-    }
-
-    @media (max-width: 600px) {
-      h1 {margin-bottom: 36px; }
-      .fecha { flex-direction: column; align-items: flex-start; }
-      .botones { width: 100%; }
-      .btn { width: 100%; }
-    }
+}

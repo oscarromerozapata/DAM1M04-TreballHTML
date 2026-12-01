@@ -9,10 +9,10 @@ footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-top: 2px solid gainsboro;
+    background-color: black;
     padding:  2em 1em;
     >span {
-        color: grey;
+        color: whitesmoke;
     }
     >div {
         display: flex;
@@ -22,12 +22,12 @@ footer {
         >a {
             
             display: flex;
-            color: grey;
+            color: whitesmoke;
             transition: color 0.1s ease; 
             align-items: center;
         }
         >a:hover {
-            color: black;
+            color: darkgrey;
         }
     }
 }
@@ -65,16 +65,10 @@ footer {
 .menumovil{
     padding:5px 0;
     color:white;
+    
 }
-
 .menumovil:hover{
     background-color: rgb(44, 44, 44);
-}
-.menumovil:hover:first-child{
-    border-radius:10px 10px 0 0;
-}
-.menumovil:hover:last-child{
-    border-radius:0 0 10px 10px;
 }
 .desplegable_movil{
     display: none;
@@ -90,10 +84,10 @@ footer {
     text-align: center;
     background-color: rgb(12, 12, 23);
     border: solid 1px #FFD700;
-    border-radius: 10px;
     opacity: 0;
     visibility: hidden;
     transition:opacity 0.5s ease, visibility 0.5s;
+    overflow: hidden;
 }
 
 .toggle {
@@ -117,6 +111,8 @@ main {
     margin-bottom: 5em;
 }
 h1 {
+    font-size: 4em;
+    margin: 0;
     text-align: center;
 }
 @media(max-width:580px){
