@@ -30,7 +30,7 @@ body{
     max-width: 800px;
     
 }
-.Trayectoria{
+.trayectoria{
     
     display: flex;
     flex-direction: column;
@@ -49,58 +49,77 @@ body{
 
     
 }
-  .carrusel input {
+.carrusel input {
     position: absolute;
     opacity: 0;
 }
-  .imagenes {
+.imagenes {
     position: relative;
     width: 100%;
     aspect-ratio: 1/1;
+    overflow: hidden;
+    border-radius: 10px;
 }
-  .imagen {
+.imagenes::before {
+  content: "";
+  position: absolute;
+  width: 150%;
+  top: -25%;
+  left: -25%;
+  aspect-ratio: 1/1;
+  background: linear-gradient(#f2c200 20%, #353230 );
+  animation: girar 3s linear infinite;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+.imagen {
     position: absolute;
     inset: 0;
     margin: 0;
     opacity: 0;
     transition: opacity .8s ease;
+    padding: 4px;
     
     
 }
 
 
-  .imagen img {
+.imagen img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    
     border-radius: 10px;
+    
 }
-  .imagen figcaption { 
+.imagen figcaption { 
     position: absolute; 
     left: 0; 
     right: 0; 
     bottom: 0; 
     background: rgb(59, 36, 36); 
+    border-radius: 0 0 10px 10px ;
     padding: 3px;
+    margin:4px;
     font-size: 1rem;
     color:white 
 }
   
-  .punts { display: flex; 
+.punts { display: flex; 
     justify-content: center; 
     gap: 6px; 
     margin-top: 9px; 
 }
-  .punts label { 
+.punts label { 
     width: 14px; 
     height: 14px; 
     border-radius: 50%; 
     background: #302a24; 
     transition: background .4s, transform .4s; 
 }
-  .punts label:hover { 
+.punts label:hover { 
     transform: scale(1.25); 
 }
 #c1:checked ~ .imagenes .d1,
@@ -114,3 +133,21 @@ body{
 #c3:checked ~ .punts [for="c3"],
 #c4:checked ~ .punts [for="c4"] { background: green; }
  
+
+#pausa_borde:checked ~ .imagenes::before {
+  animation-play-state: paused;
+}
+.boton_borde {
+  margin-top: 10px;
+  padding: 5px 8px;
+  border: 1px solid white;
+  border-radius: 15px;
+}
+.boton_borde::after {
+  content: "Parar animación";
+}
+#pausa_borde:checked ~ .boton_borde::after {
+  content: "Continuar animación";
+}
+
+
