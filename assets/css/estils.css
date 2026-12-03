@@ -103,10 +103,16 @@ footer {
     margin:5px 0;
     color:white;
 }
+
 .menumovilinfo::after{
-    content:"▾";
+    content: "▾";
+    display: inline-block;
+    transition: transform 0.3s;
 }
 
+.toggle:checked ~ .menumovilinfo::after{
+    transform: rotate(180deg);
+}
 .toggle:checked ~ .menudesplegable {
     opacity: 1;
     visibility: visible;
