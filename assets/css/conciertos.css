@@ -31,71 +31,7 @@
     border-bottom: 2px solid whitesmoke;
 }
 
-.concert-entry {
-    display: flex;
-    justify-content: space-between;
-    border: 2px solid transparent;
-    padding: 0.2em;
-    transition: all .3s ease-in-out;
-    div {
-        display: flex;
-        flex-direction: column;
-        
-    }
-    div:first-child {
-        span {
-            font-weight: 600;
-        }
-        p {
-            color: grey;
-        }
-    }
-    div:last-child {
-        width: 35%;
-        align-items: center;
-        h3 {
-            text-align: center;
-            margin: 0;
-        }
-        a {
-            margin-top: 0.5em;
-            text-align: center;
-            width: 90%;
-            padding: 0.5em 0;
-            background-color: black;
-            color: white;
-            border: black solid 2px;
-            transition: all .2s ease-in;
-        }
-        .availability {
-            width: 100%;
-        }
-        a:hover {
-            background-color: white;
-            color: black;
-        }
-    }
-    .availability:after {
-        content: " Disponible";
-        color: green;
-    }
 
-}
-.concert-entry:hover {
-    border: 2px solid black;
-}
-.unavailable {
-    background-color: whitesmoke;
-    opacity: 0.8;
-    .availability:after {
-        content: " Agotado";
-        color: red;
-    }
-    a {
-        pointer-events: none; /*Desactiva el link*/
-        opacity: 0.6;
-    }
-}
 main:has(#show-available-filter:checked) .unavailable {
     display: none;
 }
@@ -120,8 +56,6 @@ main:has(#show-unavailable-filter:checked) {
     }
 }
 @media (prefers-reduced-motion: reduce) {
-    .concert-entry,
-    .concert-entry div:last-child a,
     #concert-filter label {
         transition: none;
     }

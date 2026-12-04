@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="assets/css/estils.css">
     <link rel="stylesheet" href="assets/css/index.css">
     <link rel="stylesheet" href="assets/css/font_ubuntu.css">
+	<link rel="stylesheet" href="assets/css/entradas_concierto.css">
 </head>
 
 <body>
@@ -16,38 +17,38 @@
         <a href="index.html"><img src="assets/img/logo.png"></a>
         <a href="musica.html" class="menu">Musica</a>
         <a href="historia.html" class="menu">Biografia</a>
-        <a href="concerts.html" class="menu">Conciertos</a>
+        <a href="concerts.html" class="menu">Tour</a>
         <a href="contacte.html" class="menu">Contacto</a>
         <div class="desplegable_movil">
-            <input type="checkbox" id="toggle-info" class="toggle">
-            <label for="toggle-info" class="menumovilinfo">Información </label>
-            <nav class="menudesplegable">
-                <a href="musica.html" class="menumovil">Musica</a>
-                <a href="historia.html" class="menumovil">Biografia</a>
-                <a href="concerts.html" class="menumovil">Conciertos</a>
-                <a href="contacte.html" class="menumovil">Contacto</a>
-            </nav>
+            <label class="menumovilinfo menu-button"><input type="checkbox"> Información </label>
+			<div id="mobil-nav" class="menu-desplegable hide-menu">
+				<a href="musica.html">Musica</a>
+                <a href="historia.html">Biografia</a>
+                <a href="concerts.html">Tour</a>
+                <a href="contacte.html">Contacto</a>
+			</div>
         </div>
     </nav>
 
     <section class="hero">
         <div class="hero_items">
-        <div class="hero_caja">
-            <div class="animacion"></div>
-            <h1 class="hero_titulo">Escribir lo que otros callan por temor</h1>
-                <div class="hero_desplegable">
-    <div class="hero_escuchar" >
-        <object type="image/svg+xml" data="assets/altres_recursos/Player_Music.svg"></object>
-        <span>Escuchar en</span>
-    </div>
+			<div class="hero_caja">
+				<div class="animacion"></div>
+					<h1 class="hero_titulo">Escribir lo que otros callan por temor</h1>
+						<div class="hero_desplegable">
 
-    <div class="hero_escuchar_menu">
-        <a class="plataforma" href="https://open.spotify.com/intl-es/artist/2FwMmxiCWQhEyO9k0nOyNF">Spotify</a>
-        <a class="plataforma" href="https://www.youtube.com/channel/UCLmsHpqffqs_5y8jvbsptvw" target="_blank" rel="noopener">YouTube</a>
-        <a class="plataforma" href="https://music.apple.com/es/artist/blake/1274430332" target="_blank" rel="noopener">Apple Music</a>
-    </div>
-</div>
-        </div>
+					<label id="hero-escuchar" class="menu-button menu-button-style"><input type="checkbox"><object type="image/svg+xml" data="assets/altres_recursos/Player_Music.svg"></object>Escuchar En</label>
+					<div id="hero-escuchar-menu" class="menu-desplegable hide-menu">
+						<a href="https://open.spotify.com/intl-es/artist/2FwMmxiCWQhEyO9k0nOyNF"><img src="./assets/img/icons/spotify_icon.svg" alt="" class="menu-icon">Spotify</a>
+						<a href="https://www.youtube.com/@BLAKEMUSICA"><img src="./assets/img/icons/youtube_icon.svg" alt="" class="menu-icon">Youtube</a>
+						<a href="https://music.apple.com/es/artist/blake/1274430332"><img src="./assets/img/icons/apple_music_icon.svg" alt="" class="menu-icon">Apple Music</a>
+						<a href="https://www.deezer.com/es/artist/72413162"><img src="./assets/img/icons/deezer_icon.svg" alt="" class="menu-icon">Deezer</a>
+						<a href="https://soundcloud.com/blake-official"><img src="./assets/img/icons/soundcloud_icon.svg" alt="" class="menu-icon">SoundCloud</a>
+						<a href="https://music.amazon.com/artists/B07ZHK1S12/blake"><img src="./assets/img/icons/amazon_music_icon.svg" alt="" class="menu-icon">Amazon Music</a>
+						<a href="https://tidal.com/artist/blake/36318038"><img src="./assets/img/icons/tidal_icon.svg" alt="" class="menu-icon">Tidal</a>
+					</div>
+				</div>
+			</div>
         </div>
     </section>
 
@@ -73,79 +74,81 @@
     <div class="subhead">
       <span>Fechas Próximas</span>
     </div>
+    <div class="fechas">
+		<div class="concert-entry">
+            <div>
+                <span>Jue, 28 de ene. 2027</span>
+                <p>Blake & Shaolin Monkey en Sala La Trinchera, Málaga</p>
+                <span>Málaga, Spain</span>
+            </div>
+            <div>
+                <h3>Entradas</h3>
+                <span class="availability">Estado:</span>
+                <a href="https://www.bandsintown.com/t/108902218?affil_code=js_www.blakeoficial.com&app_id=js_www.blakeoficial.com&came_from=242&utm_campaign=ticket&utm_medium=web&utm_source=widget">Comprar</a>
+            </div>
+        </div>
+        <div class="concert-entry">
+            <div>
+                <span>Vie, 29 de ene. 2027</span>
+                <p>Blake & Shaolin Monkey en Sala The One, Alicante</p>
+                <span>San Vicente Del Raspeig, Spain</span>
+            </div>
+            <div>
+                <h3>Entradas</h3>
+                <span class="availability">Estado:</span>
+                <a href="https://www.bandsintown.com/t/108902227?affil_code=js_www.blakeoficial.com&app_id=js_www.blakeoficial.com&came_from=242&utm_campaign=ticket&utm_medium=web&utm_source=widget">Comprar</a>
+            </div>
+        </div>
+        <div class="concert-entry unavailable">
+            <div>
+                <span>Vie, 5 de feb. 2027</span>
+                <p>Blake en Sala El Tren, Granada</p>
+                <span>Granada, Spain</span>
+            </div>
+            <div>
+                <h3>Entradas</h3>
+                <span class="availability">Estado:</span>
+                <a href="https://www.bandsintown.com/t/108902229?affil_code=js_www.blakeoficial.com&app_id=js_www.blakeoficial.com&came_from=242&utm_campaign=ticket&utm_medium=web&utm_source=widget">Comprar</a>
+            </div>
+        </div>
+        <div class="concert-entry">
+            <div>
+                <span>Sáb, 6 de feb. 2027</span>
+                <p>Blake en Sala Impala, Córdoba</p>
+                <span>Córdoba, Spain</span>
+            </div>
+            <div>
+                <h3>Entradas</h3>
+                <span class="availability">Estado:</span>
+                <a href="https://www.bandsintown.com/t/108902235?affil_code=js_www.blakeoficial.com&app_id=js_www.blakeoficial.com&came_from=242&utm_campaign=ticket&utm_medium=web&utm_source=widget">Comprar</a>
+            </div>
+        </div>
+        <div class="concert-entry">
+            <div>
+                <span>Vie, 12 de mar. 2027</span>
+                <p>Blake en Escenario Santander, Santander</p>
+                <span>Santander, Spain</span>
+            </div>
+            <div>
+                <h3>Entradas</h3>
+                <span class="availability">Estado:</span>
+                <a href="https://www.bandsintown.com/t/108902313?affil_code=js_www.blakeoficial.com&app_id=js_www.blakeoficial.com&came_from=242&utm_campaign=ticket&utm_medium=web&utm_source=widget">Comprar</a>
+            </div>
+        </div>
+        <div class="concert-entry unavailable">
+            <div>
+                <span>Sáb, 13 de mar. 2027</span>
+                <p>Blake en Studio 54, León</p>
+                <span>León, Spain</span>
+            </div>
+            <div>
+                <h3>Entradas</h3>
+                <span class="availability">Estado:</span>
+                <a href="https://www.bandsintown.com/t/108902320?affil_code=js_www.blakeoficial.com&app_id=js_www.blakeoficial.com&came_from=242&utm_campaign=ticket&utm_medium=web&utm_source=widget">Comprar</a>
+            </div>
+        </div>
 
-    <ul class="fechas">
-      <li class="fecha">
-        <div class="fecha-info">
-          <span class="dia">Jue, 28 de ene. 2027</span>
-          Blake & Shaolin Monkey en Sala La Trinchera, Málaga
-          <span class="lugar">Málaga, Spain</span>
-        </div>
-        <div class="botones">
-          <a class="btn btn-entradas" href="#">ENTRADAS</a>
-          <a class="btn btn-rsvp" href="#">RSVP</a>
-        </div>
-      </li>
-
-      <li class="fecha">
-        <div class="fecha-info">
-          <span class="dia">Vie, 29 de ene. 2027</span>
-          Blake & Shaolin Monkey en Sala The One, Alicante
-          <span class="lugar">San Vicente Del Raspeig, Spain</span>
-        </div>
-        <div class="botones">
-          <a class="btn btn-entradas" href="#">ENTRADAS</a>
-          <a class="btn btn-rsvp" href="#">RSVP</a>
-        </div>
-      </li>
-
-      <li class="fecha">
-        <div class="fecha-info">
-          <span class="dia">Vie, 5 de feb. 2027</span>
-          Blake en Sala El Tren, Granada
-          <span class="lugar">Granada, Spain</span>
-        </div>
-        <div class="botones">
-          <a class="btn btn-entradas" href="#">ENTRADAS</a>
-          <a class="btn btn-rsvp" href="#">RSVP</a>
-        </div>
-      </li>
-
-      <li class="fecha">
-        <div class="fecha-info">
-          <span class="dia">Sáb, 6 de feb. 2027</span>
-          Blake en Sala Impala, Córdoba
-          <span class="lugar">Córdoba, Spain</span>
-        </div>
-        <div class="botones">
-          <a class="btn btn-entradas" href="#">ENTRADAS</a>
-          <a class="btn btn-rsvp" href="#">RSVP</a>
-        </div>
-      </li>
-
-      <li class="fecha">
-        <div class="fecha-info">
-          <span class="dia">Vie, 12 de mar. 2027</span>
-          Blake en Escenario Santander, Santander
-          <span class="lugar">Santander, Spain</span>
-        </div>
-        <div class="botones">
-          <a class="btn btn-entradas" href="#">ENTRADAS</a>
-          <a class="btn btn-rsvp" href="#">RSVP</a>
-        </div>
-      </li>
-      <li class="fecha">
-        <div class="fecha-info">
-          <span class="dia">Sáb, 13 de mar. 2027</span>
-          Blake en Studio 54, León
-          <span class="lugar">San Vicente Del Raspeig, Spain</span>
-        </div>
-        <div class="botones">
-          <a class="btn btn-entradas" href="#">ENTRADAS</a>
-          <a class="btn btn-rsvp" href="#">RSVP</a>
-        </div>
-      </li>
-    </ul>
+	</div>
   </main>
 
     

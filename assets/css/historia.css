@@ -26,7 +26,6 @@ body{
     padding: 20px;
     margin: 20px 0;
     border: 1px solid white;
-    border-radius: 10px;
     max-width: 800px;
     
 }
@@ -36,7 +35,7 @@ body{
     flex-direction: column;
 }
 .contedor:hover{
-    opacity: 0.8;
+    border-color: gold;
 }
 .carrusel {
     display: flex;
@@ -58,7 +57,7 @@ body{
     width: 100%;
     aspect-ratio: 1/1;
     overflow: hidden;
-    border-radius: 10px;
+
 }
 .imagenes::before {
   content: "";
@@ -91,7 +90,7 @@ body{
     height: 100%;
     object-fit: cover;
     display: block;
-    border-radius: 10px;
+    
     
 }
 .imagen figcaption { 
@@ -100,7 +99,6 @@ body{
     right: 0; 
     bottom: 0; 
     background: rgb(59, 36, 36); 
-    border-radius: 0 0 10px 10px ;
     padding: 3px;
     margin:4px;
     font-size: 1rem;
@@ -141,7 +139,6 @@ body{
   margin-top: 10px;
   padding: 5px 8px;
   border: 1px solid white;
-  border-radius: 15px;
 }
 .boton_borde::after {
   content: "Parar animación";

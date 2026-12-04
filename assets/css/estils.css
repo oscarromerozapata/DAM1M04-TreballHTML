@@ -5,6 +5,16 @@ body{
 a {
     text-decoration: none;
 }
+h1 {
+    font-size: 4em;
+    margin: 0;
+    text-align: center;
+}
+main {
+    width: 80%;
+    margin: auto;
+    margin-bottom: 5em;
+}
 footer {
     display: flex;
     align-items: center;
@@ -38,101 +48,140 @@ footer {
 .invert-image-color {
     filter: invert();
 }
-.cabecera{
+nav{
     background-color: black;
     height: 55px;
     padding: 8px 32px;
     display: flex;
+    align-items: center;
     position: sticky;
     top: 0;
     z-index: 100;
-}
-.cabecera>a{
-    margin-right:20px;
-    align-items: center;
-    color:white;
-    
-}
-.cabecera>a>img{
-    height: 50px;
-}
-.cabecera>a:nth-child(1){
-    margin-right: auto;
-}
-.menu{
-    display:flex;
-}
-.menumovil{
-    padding:5px 0;
-    color:white;
-    
-}
-.menumovil:hover{
-    background-color: rgb(44, 44, 44);
-}
-.desplegable_movil{
-    display: none;
-    position: absolute;
-    right:7%;
-    top:25%;
-    flex-direction: column;
-    font-size:20px;
-}
-.menudesplegable {
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-    background-color: rgb(12, 12, 23);
-    border: solid 1px #FFD700;
-    opacity: 0;
-    visibility: hidden;
-    transition:opacity 0.5s ease, visibility 0.5s;
-    overflow: hidden;
-}
-
-.toggle {
-    display: none;
+    >a{
+        margin-right:20px;
+        align-items: center;
+        color:white;
+        >img{
+            height: 50px;
+            }
+    }
+    >a:first-child {
+        margin-right: auto;
+    }
+    >a:hover {
+        opacity: 0.8;
+    }
+    .menu{
+        display:flex;
+    }
+    .desplegable_movil{
+        display: none;
+        font-size: 1.5em;
+    }
 }
 .menumovilinfo{
     margin:5px 0;
     color:white;
+    anchor-name: --phone-nav-anchor;
+}
+#mobil-nav {
+    position: absolute;
+    position-anchor: --phone-nav-anchor;
+    top: anchor(bottom);
+    margin-top: 0.5em;
+}
+.desplegable_movil:has(input:checked) {
+    .menumovilinfo::after{
+        transform: none;
+    }
+    #mobil-nav {
+        display: flex;
+        animation: abrirMenu 0.3s ease-out;
+    }
 }
 
-.menumovilinfo::after{
+/* ----- Classes para hacer menus desplegables-----*/
+.menu-desplegable {
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(12, 12, 23);
+    border: solid 1px #FFD700;
+    a {
+        display: flex;
+        color: whitesmoke;
+        padding: 0.5em 1em;
+        font-weight: 600;
+        align-items: center;
+    }
+    a:hover {
+        background-color: rgb(36, 37, 45);
+    }
+}
+.hide-menu {
+    display: none;
+}
+.menu-button {
+    cursor: pointer;
+    input {
+        display: none;
+    }
+}
+.menu-button-style {
+    text-transform: uppercase;
+    border: solid 2px black;
+    background-color: black;
+    color: white;
+    padding: 0.5em 1em;
+    transition: all .2s ease-in;
+}
+
+.menu-button-style:hover {
+    border-color: goldenrod;
+}
+.menu-button-style:has(input:checked) {
+    background-color: black;
+    border-color: gold;
+    color: white;
+}
+.menu-button::after {
     content: "▾";
     display: inline-block;
+    transform: rotate(90deg);
     transition: transform 0.3s;
+    margin-left: 0.25em;
 }
+.menu-icon {
+    width: 1.5em;
+    margin-right: 0.5em;
+}
+@keyframes abrirMenu {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
 
-.toggle:checked ~ .menumovilinfo::after{
-    transform: rotate(180deg);
-}
-.toggle:checked ~ .menudesplegable {
-    opacity: 1;
-    visibility: visible;
-}
-main {
-    width: 80%;
-    margin: auto;
-    margin-bottom: 5em;
-}
-h1 {
-    font-size: 4em;
-    margin: 0;
-    text-align: center;
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 @media(max-width:580px){
-    .menu{
-        display:none;
-    }
-    .desplegable_movil{
-        display: flex;
+    nav {
+        .menu{
+            display:none;
+        }
+        .desplegable_movil{
+            display: flex;
+        }
     }
 }
 @media (prefers-reduced-motion: reduce) {
-    .menumovilinfo::after,
+    .menu-button::after,
     footer>div>a,
-    .menudesplegable {
+    .menu-button-style {
         transition: none;
+    }
+    .menu-desplegable {
+        animation: none;
     }
 }

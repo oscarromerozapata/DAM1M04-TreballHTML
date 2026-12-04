@@ -95,47 +95,32 @@
 }
 #more-button {
     margin: auto;
-    border: solid 2px black;
-    padding: 0.5em 1em;
-    input {
-        display: none;
-    }
     anchor-name: --more-menu-anchor;
-    transition: all .2s ease-in;
-}
-#more-button:hover {
-    background-color: black;
-    color: white;
-}
-.hide-menu {
-    display: none;
-}
-.menu-icon {
-    width: 1.5em;
-    margin-right: 0.5em;
 }
 #more-menu {
-    flex-direction: column;
-    background-color: rgb(23, 23, 25);
     position-anchor: --more-menu-anchor;
     position: absolute;
     width: 15.5em;
     margin-bottom: 0.5em;
-    a {
-        display: flex;
-        color: whitesmoke;
-        padding: 0.5em 1em;
-        font-weight: 600;
-        align-items: center;
-    }
-    a:hover {
-        background-color: rgb(36, 37, 45);
-    }
     bottom: anchor(top);
+}
+#listen-more:has(:checked) .menu-button::after {
+    transform: rotate(180deg);
 }
 #listen-more:has(:checked) #more-menu {
     display: flex;
+    animation: abrirMenuReverse 0.3s ease-out;
+}
+@keyframes abrirMenuReverse {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
 
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 @media (max-width: 768px) {
     #popular-view >div:first-child {
