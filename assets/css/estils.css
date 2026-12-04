@@ -97,10 +97,16 @@ footer {
     margin:5px 0;
     color:white;
 }
+
 .menumovilinfo::after{
-    content:"▾";
+    content: "▾";
+    display: inline-block;
+    transition: transform 0.3s;
 }
 
+.toggle:checked ~ .menumovilinfo::after{
+    transform: rotate(180deg);
+}
 .toggle:checked ~ .menudesplegable {
     opacity: 1;
     visibility: visible;
@@ -122,4 +128,10 @@ h1 {
     .desplegable_movil{
         display: flex;
     }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
