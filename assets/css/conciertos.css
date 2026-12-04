@@ -30,6 +30,7 @@
     padding-bottom: 2em;
     border-bottom: 2px solid whitesmoke;
 }
+
 .concert-entry {
     display: flex;
     justify-content: space-between;
@@ -113,5 +114,12 @@ main:has(#show-unavailable-filter:checked) {
             width: 100%;
         }
         gap: 0.2em;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .concert-entry,
+    .concert-entry div:last-child a,
+    #concert-filter label {
+        transition: none;
     }
 }

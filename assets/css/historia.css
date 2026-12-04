@@ -149,5 +149,16 @@ body{
 #pausa_borde:checked ~ .boton_borde::after {
   content: "Continuar animación";
 }
-
+@media (prefers-reduced-motion: reduce) {
+    .punts label,
+    .imagen  {
+        transition: none;
+    }
+    .boton_borde { /*Se va a desactivar la animacion de todos modos*/
+        display: none;
+    }
+    .imagenes::before {
+        animation: none;
+    }
+}
 

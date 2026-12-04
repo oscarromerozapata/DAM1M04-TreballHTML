@@ -139,3 +139,15 @@
     display: flex;
 
 }
+@media (prefers-reduced-motion: reduce) {
+    #more-button,
+    #popular-view>div:first-child label {
+        transition: none;
+    }
+    #popular-view:has(#album1:checked) #album-content1,
+    #popular-view:has(#album2:checked) #album-content2,
+    #popular-view:has(#album3:checked) #album-content3,
+    #popular-view:has(#album4:checked) #album-content4 {
+        animation: none;
+    }
+}

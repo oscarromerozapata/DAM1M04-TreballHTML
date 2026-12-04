@@ -277,3 +277,15 @@
         width: 100%;
     }
 }
+@media (prefers-reduced-motion: reduce) {
+    .progreso {
+        display: none;
+    }
+    .hero_escuchar::after {
+        transition: none;
+    }
+    .hero_desplegable:hover .hero_escuchar_menu,
+    .hero_desplegable:hover .plataforma {
+        animation: none;
+    }
+}

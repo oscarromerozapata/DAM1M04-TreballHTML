@@ -130,8 +130,9 @@ h1 {
     }
 }
 @media (prefers-reduced-motion: reduce) {
-  *,*::before,*::after {
-    animation: none !important;
-    transition: none !important;
-  }
+    .menumovilinfo::after,
+    footer>div>a,
+    .menudesplegable {
+        transition: none;
+    }
 }

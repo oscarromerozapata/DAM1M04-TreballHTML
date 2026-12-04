@@ -26,6 +26,7 @@
         }
     }
 }
+
 #form-address {
     display: flex;
     justify-content: space-between;
@@ -128,6 +129,19 @@
         >div {
             height: 24em;
             font-size: 1.2em;
+        }
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #email-contacts>div {
+        a, 
+        a>img {
+            transition: none;
+        }
+    }
+    #form-address form {
+        input, textarea, input:last-child {
+            transition: none;
         }
     }
 }
