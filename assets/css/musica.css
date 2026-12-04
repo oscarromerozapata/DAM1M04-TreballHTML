@@ -46,9 +46,7 @@
     }
     .album-cover {
         width: 50%;
-        height: 50%;
         margin-right: 1em;
-        float: right;
     }
 
     .album-info {
@@ -138,6 +136,24 @@
 #listen-more:has(:checked) #more-menu {
     display: flex;
 
+}
+@media (max-width: 768px) {
+    #popular-view >div:first-child {
+        flex-flow: column;
+        label:has(input:checked) {
+            width: 100%;
+        }
+    }
+    .album-card {
+        height: 70vh;
+        .album-cover {
+            width: 100%;
+            margin-bottom: 1em;
+        }
+        >div:first-child {
+            flex-flow: column;
+        }
+    }
 }
 @media (prefers-reduced-motion: reduce) {
     #more-button,

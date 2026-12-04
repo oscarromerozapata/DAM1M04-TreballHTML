@@ -34,7 +34,7 @@
 .concert-entry {
     display: flex;
     justify-content: space-between;
-    border-bottom: 2px solid whitesmoke;
+    border: 2px solid transparent;
     padding: 0.2em;
     transition: all .3s ease-in-out;
     div {
@@ -82,7 +82,7 @@
 
 }
 .concert-entry:hover {
-    transform: translateX(1em);
+    border: 2px solid black;
 }
 .unavailable {
     background-color: whitesmoke;
@@ -108,6 +108,9 @@ main:has(#show-unavailable-filter:checked) {
     }
 }
 @media (max-width: 768px) {
+    #concert-filter  {
+        flex-flow: column;
+    }
     .concert-entry {
         flex-flow: column;
         div, div:last-child {
