@@ -67,7 +67,7 @@
         input:invalid {
             outline: none;
             border: 0;
-            border-bottom: 2px solid red;
+            border-bottom: 2px solid darkred;
         }
         textarea {
             max-width: 100%;

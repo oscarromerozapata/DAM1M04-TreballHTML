@@ -57,7 +57,7 @@
     opacity: 0.8;
     .availability:after {
         content: " Agotado";
-        color: red;
+        color: darkred;
     }
     a {
         pointer-events: none; /*Desactiva el link*/

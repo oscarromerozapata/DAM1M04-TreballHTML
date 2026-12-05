@@ -116,6 +116,10 @@ main {
     margin-top: .5em;
     padding: .25em 1em;
     border: 1px solid white;
+    transition: border 0.3s ease;
+}
+.button-anim-border:hover {
+    border-color: goldenrod;
 }
 .button-anim-border::after {
     content: "Parar animación";
