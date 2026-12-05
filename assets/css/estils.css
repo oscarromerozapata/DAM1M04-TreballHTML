@@ -2,6 +2,9 @@
 body {
     font-family: "Ubuntu";
     margin: 0;
+    display: flex;
+    flex-flow: column;
+    height: 100vh;
 }
 a {
     text-decoration: none;
@@ -9,6 +12,7 @@ a {
 h1 {
     font-size: 4em;
     margin: 0;
+    margin-bottom: 0.5em;
     text-align: center;
 }
 main {
@@ -18,10 +22,12 @@ main {
 }
 footer {
     display: flex;
-    align-items: center;
+    align-items: start;
     justify-content: space-between;
     background-color: black;
-    padding:  2em 1em;
+    min-height: 3em;
+    padding: 2em 10vw;
+    height: 100%;
     >span {
         color: whitesmoke;
     }
@@ -64,7 +70,8 @@ nav {
         color:white;
         >img{
             height: 50px;
-            }
+        }
+        transition: opacity 0.1s ease;
     }
     >a:first-child {
         margin-right: auto;
@@ -82,13 +89,24 @@ nav {
 }
 .menumovilinfo {
     margin:5px 0;
+    img {
+        height: 2em;
+    }
     color:white;
+    input {
+        display: none;
+    }
     anchor-name: --phone-nav-anchor;
+    transition: opacity 0.1s ease;
+}
+.menumovilinfo:hover {
+    opacity: 0.8;
 }
 #mobil-nav {
     position: absolute;
     position-anchor: --phone-nav-anchor;
     top: anchor(bottom);
+    right: 0;
     margin-top: 0.5em;
 }
 .desplegable_movil:has(input:checked) {
@@ -179,7 +197,9 @@ nav {
 @media (prefers-reduced-motion: reduce) {
     .menu-button::after,
     footer>div>a,
-    .menu-button-style {
+    .menu-button-style,
+    nav>a,
+    .menumovilinfo {
         transition: none;
     }
     .menu-desplegable {

@@ -1,38 +1,25 @@
 body{
     background-color: black;
 }
-.origenes {
-    text-align: center;
-    font-size: clamp(65px, 10vw, 100px);
-}
 .historia {
-    text-align: center;
+    text-align: justify;
     font-size: 1.25em;
+    width: 80%;
+    margin: auto;
+    margin-bottom: 2em;
 }
-.caja{
-    
+main {
+    display: flex;
     color:white;
     box-sizing: border-box;
     width: 100%;
-    padding: 96px 32px;
+
     flex-direction: column;
     align-items: center;
-    display: flex;
-    
-    max-width: 1200px;
-    margin: 0 auto;
-}
-.contedor{
-    padding: 20px;
-    margin: 20px 0;
-    border: 1px solid white;
-    max-width: 800px;
     
 }
-.contedor:hover{
-    border-color: gold;
-}
-.trayectoria{
+
+#trayectoria {
     display: flex;
     flex-direction: column;
 }
@@ -41,7 +28,7 @@ body{
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 100%;
+    width: 70%;
     max-width: 500px;
     margin: 0 auto;
     input {
@@ -59,15 +46,16 @@ body{
     }
     
 }
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
 .carrusel:has(#c1:checked) .imagenes .d1,
 .carrusel:has(#c2:checked) .imagenes .d2,
 .carrusel:has(#c3:checked) .imagenes .d3,
 .carrusel:has(#c4:checked) .imagenes .d4 {
     opacity: 1;
 } 
-@keyframes girar {
-    to { transform: rotate(360deg); }
-}
+
 .carrusel:has(#pausa-borde:checked) .imagenes::before {
     animation-play-state: paused;
 }
@@ -77,7 +65,6 @@ body{
     aspect-ratio: 1/1;
     overflow: hidden;
 }
-
 .imagen {
     position: absolute;
     inset: 0;
@@ -100,7 +87,7 @@ body{
         right: 0; 
         bottom: 0; 
         background: rgb(59, 36, 36); 
-        padding: 3px;
+        padding: 4px;
         margin:4px;
         font-size: 1rem;
         color:white 
@@ -109,11 +96,11 @@ body{
 .punts { 
     display: flex; 
     justify-content: center; 
-    gap: 6px; 
-    margin-top: 9px; 
+    gap: 0.5em; 
+    margin-top: .5em; 
     label { 
-        width: 14px; 
-        height: 14px; 
+        width: 1em; 
+        height: 1em; 
         border-radius: 50%; 
         background: #302a24; 
         transition: background .4s, transform .4s; 
@@ -122,12 +109,12 @@ body{
         transform: scale(1.25); 
     }
     label:has(input:checked) {
-        background: green;
+        background: gold;
     }
 }
 .button-anim-border {
-    margin-top: 10px;
-    padding: 5px 8px;
+    margin-top: .5em;
+    padding: .25em 1em;
     border: 1px solid white;
 }
 .button-anim-border::after {
@@ -137,10 +124,22 @@ body{
     content: "Continuar animación";
 }
 
+.contedor {
+    padding: 1em;
+    margin: 1em auto;
+    border: 1px solid white;
+    width: 80%;
+    transition: all 0.3s ease-in;
+    
+}
+.contedor:hover {
+    border-color: goldenrod;
+}
 
 @media (prefers-reduced-motion: reduce) {
     .punts label,
-    .imagen  {
+    .imagen,
+    .contedor  {
         transition: none;
     }
     .button-anim-border { /*Se va a desactivar la animacion de todos modos*/

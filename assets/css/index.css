@@ -29,15 +29,16 @@
 
 /* -----Hero----- */
 .hero {
-    min-height: 90dvh;
+    height: max-content;
     background-image:
         linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
         url("../img/blake_hero.jpg");
     background-repeat: no-repeat;
     background-attachment: fixed;
     background-size: cover;
-    background-position: center;
+    background-position: right;
     padding-top: 20dvh;
+    padding-bottom: 20dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -49,21 +50,16 @@
     width: 100%;
     
 }
-
-
-
 .hero_titulo {
     color: goldenrod;
-    padding: 10px;
     text-align: center;
-    font-size: 55px;
+    font-size: 4em;
+    width: 80%;
+    margin: auto;
     margin-bottom: 1em;
     font-family: "Special Elite", system-ui;
 }
-
-
 /* -----menu desplegable----- */
-
 #hero-escuchar {
     display: flex;
     flex-direction: row;
@@ -71,16 +67,14 @@
     gap: 0.5em;
     padding: 0.2em;
     font-size: 1.5em;
-    margin-bottom: 10px;
     width: fit-content;
     margin: auto;
     anchor-name: --hero-menu-anchor;
+    object {
+        width: 1.5em;
+        height: 1.5em;
+    }
 }
-#hero-escuchar object {
-    width: 1.5em;
-    height: 1.5em;
-}
-
 #hero-escuchar-menu {
     margin-top: 0.5em;
     position-anchor: --hero-menu-anchor;
@@ -101,39 +95,43 @@
 }
 /* -----album----- */
 .album {
-    background: linear-gradient(#121223, black);
-    color: white;
-    padding: 96px 32px;
     display: flex;
     justify-content: center;
+    background: linear-gradient(#121223, black);
+    color: white;
+    padding: 4em 0;
 }
 
 .albumcard {
-    border: 1px solid gold;
+    width: 80%;
+    border: 1px solid goldenrod;
     display: flex;
-    padding: 20px;
-    max-width: 1200px;
+    padding: 2em;
 }
 
 .albumportada {
-    max-width: 300px;
-    width: 100%;
-    margin-right: 15px;
+    height: 15em;
+    margin-right: 1em;
 }
-.album_descripcion {
+.album-descripcion {
     padding-bottom: 1em;
 }
-.diario_spotify {
+.diario-spotify {
     background-color: green;
     color: white;
-    padding: 10px 20px;
+    padding: 0.5em 1em;
+    transition: background-color 0.3s ease-in;
 }
-
+.diario-spotify:hover {
+    background-color: color-mix(green, greenyellow 20%);
+}
 @media (max-width: 715px) {
     .albumcard {
         flex-direction: column;
         align-items: center;
+        text-align: center;
     }
+    .albumportada {margin-right: 0;}
 }
 
 /* -----Tour----- */
@@ -152,18 +150,14 @@
 .fechas {
     border-top: 1px solid #ddd;
 }
-
-
-@media (max-width: 600px) {
-    h1 {
-        margin-bottom: 36px;
-    }
-}
 @media (prefers-reduced-motion: reduce) {
     .progreso {
         display: none;
     }
     #hero-escuchar-menu {
         animation: none;
+    }
+    .diario-spotify {
+        transition: none;
     }
 }

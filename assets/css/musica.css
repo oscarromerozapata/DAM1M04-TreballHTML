@@ -1,18 +1,19 @@
 #popular-view {
-    margin: 4em 0;
+    margin: 4em auto;
     display: flex;
     flex-direction: column;
-    border: solid 2px gold;
+    border: solid 2px goldenrod;
+    max-width: 700px;
     >div:first-child {
         display: flex;
-        border-bottom: solid 2px gold;
+        border-bottom: solid 2px goldenrod;
         overflow: hidden;
         label {
             width: 100%;
             text-align: center;
             user-select: none;
             cursor: pointer;
-            padding: 1em;
+            padding: 1em 0;
             transition: all 0.2s ease;
         }
         label:hover {
@@ -45,7 +46,7 @@
         
     }
     .album-cover {
-        width: 50%;
+        width: 20em;
         margin-right: 1em;
     }
 
@@ -55,7 +56,7 @@
             justify-content: space-between;
             h3 {
                 margin: 0;
-                color: gold;
+                color: goldenrod;
             }
             span {
                 color: whitesmoke;
@@ -130,7 +131,6 @@
         }
     }
     .album-card {
-        height: 70vh;
         .album-cover {
             width: 100%;
             margin-bottom: 1em;
