@@ -100,7 +100,7 @@
 #more-menu {
     position-anchor: --more-menu-anchor;
     position: absolute;
-    width: 15.5em;
+    width: 10em;
     margin-bottom: 0.5em;
     bottom: anchor(top);
 }

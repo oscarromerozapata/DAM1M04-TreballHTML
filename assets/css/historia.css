@@ -1,11 +1,11 @@
 body{
     background-color: black;
 }
-.origenes{
+.origenes {
     text-align: center;
     font-size: clamp(65px, 10vw, 100px);
 }
-.historia{
+.historia {
     text-align: center;
     font-size: 1.25em;
 }
@@ -29,14 +29,14 @@ body{
     max-width: 800px;
     
 }
-.trayectoria{
-    
-    display: flex;
-    flex-direction: column;
-}
 .contedor:hover{
     border-color: gold;
 }
+.trayectoria{
+    display: flex;
+    flex-direction: column;
+}
+
 .carrusel {
     display: flex;
     flex-direction: column;
@@ -44,35 +44,40 @@ body{
     width: 100%;
     max-width: 500px;
     margin: 0 auto;
-    
-
+    input {
+        display: none;
+    }
+    .imagenes::before {
+        content: "";
+        position: absolute;
+        width: 150%;
+        top: -25%;
+        left: -25%;
+        aspect-ratio: 1/1;
+        background: linear-gradient(#f2c200 20%, #353230 );
+        animation: girar 3s linear infinite;
+    }
     
 }
-.carrusel input {
-    position: absolute;
-    opacity: 0;
+.carrusel:has(#c1:checked) .imagenes .d1,
+.carrusel:has(#c2:checked) .imagenes .d2,
+.carrusel:has(#c3:checked) .imagenes .d3,
+.carrusel:has(#c4:checked) .imagenes .d4 {
+    opacity: 1;
+} 
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
+.carrusel:has(#pausa-borde:checked) .imagenes::before {
+    animation-play-state: paused;
 }
 .imagenes {
     position: relative;
     width: 100%;
     aspect-ratio: 1/1;
     overflow: hidden;
-
-}
-.imagenes::before {
-  content: "";
-  position: absolute;
-  width: 150%;
-  top: -25%;
-  left: -25%;
-  aspect-ratio: 1/1;
-  background: linear-gradient(#f2c200 20%, #353230 );
-  animation: girar 3s linear infinite;
 }
 
-@keyframes girar {
-  to { transform: rotate(360deg); }
-}
 .imagen {
     position: absolute;
     inset: 0;
@@ -80,78 +85,65 @@ body{
     opacity: 0;
     transition: opacity .8s ease;
     padding: 4px;
-    
-    
-}
 
-
-.imagen img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    
-    
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        
+        
+    }
+    figcaption { 
+        position: absolute; 
+        left: 0; 
+        right: 0; 
+        bottom: 0; 
+        background: rgb(59, 36, 36); 
+        padding: 3px;
+        margin:4px;
+        font-size: 1rem;
+        color:white 
+    }
 }
-.imagen figcaption { 
-    position: absolute; 
-    left: 0; 
-    right: 0; 
-    bottom: 0; 
-    background: rgb(59, 36, 36); 
-    padding: 3px;
-    margin:4px;
-    font-size: 1rem;
-    color:white 
-}
-  
-.punts { display: flex; 
+.punts { 
+    display: flex; 
     justify-content: center; 
     gap: 6px; 
     margin-top: 9px; 
+    label { 
+        width: 14px; 
+        height: 14px; 
+        border-radius: 50%; 
+        background: #302a24; 
+        transition: background .4s, transform .4s; 
+    }
+    label:hover { 
+        transform: scale(1.25); 
+    }
+    label:has(input:checked) {
+        background: green;
+    }
 }
-.punts label { 
-    width: 14px; 
-    height: 14px; 
-    border-radius: 50%; 
-    background: #302a24; 
-    transition: background .4s, transform .4s; 
+.button-anim-border {
+    margin-top: 10px;
+    padding: 5px 8px;
+    border: 1px solid white;
 }
-.punts label:hover { 
-    transform: scale(1.25); 
+.button-anim-border::after {
+    content: "Parar animación";
 }
-#c1:checked ~ .imagenes .d1,
-#c2:checked ~ .imagenes .d2,
-#c3:checked ~ .imagenes .d3,
-#c4:checked ~ .imagenes .d4 {
-    opacity: 1;
+.button-anim-border:has(input:checked)::after {
+    content: "Continuar animación";
 }
-#c1:checked ~ .punts [for="c1"],
-#c2:checked ~ .punts [for="c2"],
-#c3:checked ~ .punts [for="c3"],
-#c4:checked ~ .punts [for="c4"] { background: green; }
- 
 
-#pausa_borde:checked ~ .imagenes::before {
-  animation-play-state: paused;
-}
-.boton_borde {
-  margin-top: 10px;
-  padding: 5px 8px;
-  border: 1px solid white;
-}
-.boton_borde::after {
-  content: "Parar animación";
-}
-#pausa_borde:checked ~ .boton_borde::after {
-  content: "Continuar animación";
-}
+
 @media (prefers-reduced-motion: reduce) {
     .punts label,
     .imagen  {
         transition: none;
     }
-    .boton_borde { /*Se va a desactivar la animacion de todos modos*/
+    .button-anim-border { /*Se va a desactivar la animacion de todos modos*/
         display: none;
     }
     .imagenes::before {
